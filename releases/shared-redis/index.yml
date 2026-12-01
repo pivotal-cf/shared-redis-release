@@ -21,6 +21,8 @@ builds:
     version: 10.1.3
   7ff5014d-ff9e-46f4-6a75-dd03ac9fe518:
     version: 10.4.6
+  8daf3e49-b5e6-4278-5f22-81a218e9f27e:
+    version: 10.4.18
   9c722e1d-ccf4-4566-748a-4d9b7b77c841:
     version: 10.2.3
   a0147162-6efa-4f56-6a03-7d64355a3bc4:
