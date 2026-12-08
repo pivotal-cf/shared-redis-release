@@ -2,10 +2,10 @@ ginkgo/automaxprocs-1.6.0.tar.gz:
   size: 24465
   object_id: 87bf07ca-388d-40bc-5fe3-63a15e7dd102
   sha: sha256:fb750295e270f668502fb139ff626bf5209033c7893b29521238cd04502e55cf
-ginkgo/ginkgo-2.35.0.tar.gz:
-  size: 943271
-  object_id: d1306032-8df4-42a6-6cce-d6e3d1dda27b
-  sha: sha256:7c5fa03f47c748b86b138c2ae427270642a24ecdfbc9d002b8b8b6ad3f81c566
+ginkgo/ginkgo-2.36.0.tar.gz:
+  size: 980359
+  object_id: 662293a4-270d-4b04-58a3-f3ad3bbce313
+  sha: sha256:de1c1f883c000855f6f24b4c111041c89bd77bd0d8f0604d60aafd3dfd33a93f
 ginkgo/golang-mod-0.17.0.tar.gz:
   size: 122062
   object_id: baeee66c-d1da-4023-5e9e-f8dac6ac79f0
