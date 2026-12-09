@@ -42,7 +42,7 @@ nginx/nginx-1.31.10.tar.gz:
   size: 1388715
   object_id: 52bae322-c5ed-4d38-7a75-2f29f9815aa9
   sha: sha256:a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3
-valkey/valkey-8.1.12.tar.gz:
-  size: 3902954
-  object_id: 0f663a19-a63d-46de-6a89-e16e84d22160
-  sha: sha256:3c771298591ad645f948fecf17af40c2ad332f2304713033fa36dfb3148fd505
+valkey/valkey-8.1.13.tar.gz:
+  size: 3927215
+  object_id: 9bbf9f92-1516-47c0-4ab6-18af5144e181
+  sha: sha256:128a0734fa4cc1089dcf411e1d7874e882ac08dced0ffe04c5f6d6895a8ba699
