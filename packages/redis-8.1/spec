@@ -5,4 +5,4 @@ metadata:
     redis: '8.1.4'
 
 files:
-  - valkey/valkey-8.1.12.tar.gz
+  - valkey/valkey-8.1.13.tar.gz
