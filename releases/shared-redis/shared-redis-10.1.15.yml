@@ -1,0 +1,74 @@
+name: shared-redis
+version: 10.1.15
+commit_hash: fad1f35
+uncommitted_changes: false
+jobs:
+- name: broker-deregistrar
+  version: e2a0ce0d528ba5ea20e190907f1aa49c1314858bcb237a59ae9de352e0e4366e
+  fingerprint: e2a0ce0d528ba5ea20e190907f1aa49c1314858bcb237a59ae9de352e0e4366e
+  sha1: sha256:c1a55b3caa33aa6d952b7b89b8c26b1b72d77e8bb41882d8832c257df1ae474a
+  packages: []
+- name: broker-registrar
+  version: 92e0fbc58c7ce7fcf6e7360171e0bef16bc79691c5816cb56d289be80c3eb713
+  fingerprint: 92e0fbc58c7ce7fcf6e7360171e0bef16bc79691c5816cb56d289be80c3eb713
+  sha1: sha256:5abeede163c1ca135925d8d74050052de894f028f7ecb3fd8b25c864bbbeb0f4
+  packages: []
+- name: cf-redis-broker
+  version: 802a28a379d846285a7f63b727e53c2f270db95753626f032c4cff521994f46f
+  fingerprint: 802a28a379d846285a7f63b727e53c2f270db95753626f032c4cff521994f46f
+  sha1: sha256:59b4ff047ae022b90e5f461634cbf03bb669e9f81c5fa1a60263b0622ccec76e
+  packages:
+  - cf-redis-broker
+  - redis-common
+  - cf-redis-nginx
+  - redis-8.1
+- name: smoke-tests
+  version: 261446f3ede86604a9012e3cb25dcca7bbf36263a8250a5c8929a8f0f6643100
+  fingerprint: 261446f3ede86604a9012e3cb25dcca7bbf36263a8250a5c8929a8f0f6643100
+  sha1: sha256:8898d83555db50c7ed3eb9692ada2da5b335711cbf01d17845c31d88dd0c9cdb
+  packages:
+  - golang-1-linux
+  - ginkgo
+  - cf-redis-smoke-tests
+packages:
+- name: cf-redis-broker
+  version: 0e5afd7eaa1436a4845ca0211c42a08128f6c9c64764d09ae68a3f94dc3070da
+  fingerprint: 0e5afd7eaa1436a4845ca0211c42a08128f6c9c64764d09ae68a3f94dc3070da
+  sha1: sha256:1ff265d27606a99fa14457ee681f7037d75d981fe75f7b885130e85aeeea815d
+  dependencies:
+  - golang-1-linux
+- name: cf-redis-nginx
+  version: 38cd003af00d186eaed5e9ed0737084f71274f5f104212fbcdf5065f7ce8fd17
+  fingerprint: 38cd003af00d186eaed5e9ed0737084f71274f5f104212fbcdf5065f7ce8fd17
+  sha1: sha256:0ae1272c950b92b4ea623f55e8cbc3fdccb2283cebbbf177b638041ead02324d
+  dependencies: []
+- name: cf-redis-smoke-tests
+  version: 77e14e5f9a134ecd1d4919ef3aa628f03240b9117e4ecab9ab23d5ef1280c415
+  fingerprint: 77e14e5f9a134ecd1d4919ef3aa628f03240b9117e4ecab9ab23d5ef1280c415
+  sha1: sha256:4124c8eff5de02f9f3abb4b87adfc341098fa2d598684cb499fc949c9307e727
+  dependencies: []
+- name: ginkgo
+  version: 37e6047f322aa4066476526d7c051635ddf9a4ae241ee74a8ee6a935850f1827
+  fingerprint: 37e6047f322aa4066476526d7c051635ddf9a4ae241ee74a8ee6a935850f1827
+  sha1: sha256:754bea1653c2d1e6eb6d93a55b2b43693d145c8fc80d5a21d52604f28f15d933
+  dependencies:
+  - golang-1-linux
+- name: golang-1-linux
+  version: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  fingerprint: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  sha1: sha256:ea489c35e1657d92b45f3f2419e192afab05b7ee0fbbef9a02bd569350fa9f82
+  dependencies: []
+- name: redis-8.1
+  version: 565d5d005e2206053013d48f71588673d9086830b08b016dc97a80e0ba163405
+  fingerprint: 565d5d005e2206053013d48f71588673d9086830b08b016dc97a80e0ba163405
+  sha1: sha256:bd1f84aa74ad2489df1ef9dae0bedee9d764f11e3b484ed3c650441c69568591
+  dependencies: []
+- name: redis-common
+  version: b16afa494f94b52288c58dcbafc0c33b602b1f6d55a9f092538f9bd051b29fc7
+  fingerprint: b16afa494f94b52288c58dcbafc0c33b602b1f6d55a9f092538f9bd051b29fc7
+  sha1: sha256:008e04664f7450b7e23caaec9327939986121ebd418be997ddd057f748784c94
+  dependencies: []
+license:
+  version: 6e6b997fae69a730661aef793be8b75311da3254e147c5e7dc71447df4c72ba1
+  fingerprint: 6e6b997fae69a730661aef793be8b75311da3254e147c5e7dc71447df4c72ba1
+  sha1: sha256:dfb5320d2b52e2eec833cbab8597e50312244fe7f6590cd62fce24e0904c6be3
