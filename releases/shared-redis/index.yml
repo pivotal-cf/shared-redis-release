@@ -41,6 +41,8 @@ builds:
     version: 10.1.2
   d8d078df-6cf3-43df-67cb-36eed252f6f7:
     version: 11.0.4
+  e95e8312-a9a2-4a5e-6d53-37652a2d4934:
+    version: 11.0.8
   e9cd61ad-e2e0-4bbb-51cd-dd34233c777f:
     version: 11.0.0
 format-version: "2"
