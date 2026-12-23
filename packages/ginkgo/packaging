@@ -1,46 +1,17 @@
 #!/bin/bash -e
 set -eux
 
+# Builds the ginkgo CLI from the vendored github.com/onsi/ginkgo/v2 of the
+# cf-redis-smoke-tests module, so the CLI is always the version the tests use,
+# with the dependencies in that module's vendor directory.
+
 source /var/vcap/packages/golang-1-linux/bosh/compile.env
 
-GOPATH="$(mktemp -d)"
-export GOPATH
+export GOCACHE="$(mktemp -d)"
 
-mkdir -p "$GOPATH/src/github.com/onsi/ginkgo/v2"
-tar xfz ginkgo/ginkgo-*.tar.gz --strip-components=1 -C "$GOPATH/src/github.com/onsi/ginkgo/v2"
-
-mkdir -p "$GOPATH/src/github.com/nxadm/tail"
-tar xzf ginkgo/tail-nxadm-*.tar.gz --strip-components=1 -C "$GOPATH/src/github.com/nxadm/tail"
-
-mkdir -p "$GOPATH/src/github.com/go-task/slim-sprig"
-tar zxvf ginkgo/slim-sprig-*.tar.gz --strip-components=1 -C "$GOPATH/src/github.com/go-task/slim-sprig"
-
-mkdir -p "$GOPATH/src/golang.org/x/sys"
-tar xzf ginkgo/golang-sys-*.tar.gz --strip-components=1 -C "$GOPATH/src/golang.org/x/sys"
-
-mkdir -p "$GOPATH/src/golang.org/x/tools"
-tar zxvf ginkgo/golang-tools-*.tar.gz --strip-components=1 -C "$GOPATH/src/golang.org/x/tools"
-
-mkdir -p "$GOPATH/src/golang.org/x/mod"
-tar zxvf ginkgo/golang-mod-*.tar.gz --strip-components=1 -C "$GOPATH/src/golang.org/x/mod"
-
-mkdir -p "$GOPATH/src/golang.org/x/xerrors"
-tar zxvf ginkgo/golang-xerrors-*.tar.gz --strip-components=1 -C "$GOPATH/src/golang.org/x/xerrors"
-
-mkdir -p "$GOPATH/src/github.com/google/pprof"
-tar zxvf ginkgo/pprof-*.tar.gz --strip-components=1 -C "$GOPATH/src/github.com/google/pprof"
-
-mkdir -p "$GOPATH/src/go.uber.org/automaxprocs"
-tar zxvf ginkgo/automaxprocs-*.tar.gz --strip-components=1 -C "$GOPATH/src/go.uber.org/automaxprocs"
-
-mkdir -p "$GOPATH/src/github.com/Masterminds/semver"
-tar zxvf ginkgo/semver-*.tar.gz --strip-components=1 -C "$GOPATH/src/github.com/Masterminds/semver"
-
-# remove pprof test binaries because they are failing CVE checks
-rm -rf $GOPATH/src/github.com/google/pprof/internal/report/testdata/
-
-pushd "$GOPATH"
-    GO111MODULE=auto go build -o "$BOSH_INSTALL_TARGET/ginkgo" github.com/onsi/ginkgo/v2/ginkgo
+pushd cf-redis-smoke-tests
+    GO111MODULE=on GOFLAGS=-mod=vendor CGO_ENABLED=0 \
+        go build -o "$BOSH_INSTALL_TARGET/ginkgo" github.com/onsi/ginkgo/v2/ginkgo
 popd
 
-rm -rf "$GOPATH"
+rm -rf "$GOCACHE"
